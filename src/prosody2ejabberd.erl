@@ -38,7 +38,7 @@
 %%% API
 %%%===================================================================
 from_dir(ProsodyDir) ->
-    case code:ensure_loaded(luerl) of
+    case code:ensure_loaded(luerl_old) of
 	{module, _} ->
 	    case file:list_dir(ProsodyDir) of
 		{ok, HostDirs} ->
@@ -105,8 +105,8 @@ convert_dir(Path, Host, Type) ->
 eval_file(Path) ->
     case file:read_file(Path) of
 	{ok, Data} ->
-	    State0 = luerl:init(),
-	    State1 = luerl:set_table([item],
+	    State0 = luerl_old:init(),
+	    State1 = luerl_old:set_table([item],
 				     fun([X], State) -> {[X], State} end,
 				     State0),
 	    NewData = case filename:extension(Path) of
@@ -115,7 +115,7 @@ eval_file(Path) ->
 			  _ ->
 			      Data
 		      end,
-	    case luerl:eval(NewData, State1) of
+	    case luerl_old:eval(NewData, State1) of
 		{ok, _} = Res ->
 		    Res;
 		{error, Why, _} = Err ->
