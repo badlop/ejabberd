@@ -8,8 +8,6 @@ main(Args) ->
     Base = "_build/" ++ Target,
     prepare(Base, "", none),
     prepare(Base, "conf", {os, cmd, "rel/setup-relive.sh " ++ Target}),
-    prepare(Base, "database", none),
-    prepare(Base, "logs", none),
     c:erlangrc([os:cmd("echo -n $HOME")]),
     ok.
 
