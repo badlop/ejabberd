@@ -157,7 +157,7 @@ jobs:
       uses: ./.github/actions/manage-ejabberd
       with:
         for: dev
-        do: deploy, no_acme, no_tls, start, register
+        do: deploy, no_acme, no_tls, all_modules, start, register
         username: user123
 
     - name: Run XMPP Interoperability Tests against CI server
