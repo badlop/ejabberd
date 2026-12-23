@@ -32,7 +32,7 @@ listen:
     max_stanza_size: 262144
     shaper: c2s_shaper
     access: c2s
-    starttls: true
+    starttls_required: true
   -
     port: 5223
     ip: "::"
@@ -59,7 +59,6 @@ listen:
       /captcha: ejabberd_captcha
       /upload: mod_http_upload
       /ws: ejabberd_http_ws
-      /.well-known/xmpp-provider-v2.json: mod_providers
   -
     port: 5280
     ip: "::"
@@ -83,35 +82,6 @@ listen:
     ip: "::"
     module: mod_mqtt
     backlog: 1000
-  -
-    port: 5182
-    ip: "::"
-    module: ejabberd_http
-    tls: true
-    request_handlers:
-      /admin: ejabberd_web_admin
-      /api: mod_http_api
-      #/bosh: mod_bosh
-      /captcha: ejabberd_captcha
-      /upload: mod_http_upload
-      #/ws: ejabberd_http_ws
-      /invites: mod_invites
-      /share: mod_http_fileserver
-      /register: mod_register_web
-      /.well-known/host-meta: mod_host_meta
-      /.well-known/host-meta.json: mod_host_meta
-  -
-    port: 5181
-    ip: "::"
-    module: ejabberd_http
-    request_handlers:
-      /admin: ejabberd_web_admin
-      /.well-known/acme-challenge: ejabberd_acme
-      /conversejs: mod_conversejs
-      /oauth: ejabberd_oauth
-      /register: mod_register_web
-      /xmlrpc: ejabberd_xmlrpc
-      /ws: ejabberd_http_ws
 
 s2s_use_starttls: optional
 
@@ -274,58 +244,6 @@ modules:
   mod_vcard_xupdate: {}
   mod_version:
     show_os: false
-
-  mod_admin_update_sql: {}
-  mod_antispam:
-    rtbl_exports: auto
-  mod_auth_fast: {}
-  mod_block_strangers: {}
-  mod_conversejs: {}
-  mod_delegation: {}
-  mod_host_meta:
-    bosh_service_url: "https://@HOST@:5443/bosh"
-    websocket_url: "wss://@HOST@:5443/ws"
-  mod_http_fileserver:
-    docroot:
-      /share: /usr/share/javascript
-  mod_http_upload_quota: {}
-  mod_invites:
-    access_create_account: all
-    db_type: internal
-    landing_page: auto
-  mod_jidprep: {}
-  mod_legacy_auth: {}
-  mod_matrix_gw: {}
-  mod_metrics: {}
-  mod_mix: {}
-  mod_mix_pam: {}
-#  mod_mqtt_bridge:
-#    replication_user: "mqtt@localhost"
-#    servers:
-#      "mqtt://example.org":
-#        authentication:
-#          certfile: "/etc/ejabberd/mqtt_server.pem"
-#        publish:
-#          "localA": "remoteA"
-#          "topicB": "topicB"
-#        subscribe:
-#          "remoteB": "localB"
-  mod_muc_log:
-    outdir: /tmp/muclogs
-  mod_muc_rtbl:
-    rtbl_server: "pubsub.@HOST@"
-  mod_multicast: {}
-  mod_pres_counter: {}
-  mod_privilege: {}
-  mod_providers: {}
-  mod_pubsub_serverinfo: {}
-  mod_register_web: {}
-  mod_scram_upgrade: {}
-  mod_service_log: {}
-  mod_sic: {}
-  mod_sip: {}
-  mod_stats: {}
-  mod_time: {}
 
 ### Local Variables:
 ### mode: yaml
