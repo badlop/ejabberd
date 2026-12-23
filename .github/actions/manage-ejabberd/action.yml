@@ -136,6 +136,18 @@ runs:
         sed -i 's/starttls_required: true/starttls_required: false/g' \
             ${{ steps.path.outputs.conf }}/ejabberd.yml
 
+    ######################################################### All Modules #####
+
+    - if: contains(inputs.do, 'all_modules') &&
+          inputs.for == 'dev'
+      shell: sh
+      run: |
+        sed -i 's|ejabberd_http_ws|ejabberd_http_ws\n      /invites: mod_invites\n      /.well-known/host-meta.json: mod_host_meta\n      /.well-known/xmpp-provider-v2.json: mod_providers|g' \
+          ${{ steps.path.outputs.conf }}/ejabberd.yml
+        cat test/ejabberd_SUITE_data/all_modules.yml \
+          >> ${{ steps.path.outputs.conf }}/ejabberd.yml
+        cat ${{ steps.path.outputs.conf }}/ejabberd.yml
+
     ############################################################### Start #####
 
     - if: contains(inputs.do, 'start')
