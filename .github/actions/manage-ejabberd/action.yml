@@ -146,7 +146,6 @@ runs:
           ${{ steps.path.outputs.conf }}/ejabberd.yml
         cat test/ejabberd_SUITE_data/all_modules.yml \
           >> ${{ steps.path.outputs.conf }}/ejabberd.yml
-        cat ${{ steps.path.outputs.conf }}/ejabberd.yml
 
     ############################################################### Start #####
 
