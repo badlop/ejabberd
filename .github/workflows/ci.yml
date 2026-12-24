@@ -168,6 +168,13 @@ jobs:
         domain: 'localhost'
         adminAccountUsername: 'admin'
         adminAccountPassword: 's0mePass'
+        enabledSpecifications: RFC6120,RFC6121,XEP-0030,XEP-0045,XEP-0048,
+                               XEP-0050,XEP-0054,XEP-0060,XEP-0080,XEP-0085,
+                               XEP-0092,XEP-0096,XEP-0107,XEP-0115,XEP-0118,
+                               XEP-0133,XEP-0198,XEP-0199,XEP-0215,XEP-0232,
+                               XEP-0313,XEP-0347,XEP-0352,XEP-0363,XEP-0374,
+                               XEP-0384,XEP-0386,XEP-0388,XEP-0410,XEP-0421,
+                               XEP-0433,XEP-0484,XEP-0486
 
     - name: Stop development release
       if: always()
