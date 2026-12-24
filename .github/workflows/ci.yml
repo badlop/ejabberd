@@ -27,11 +27,6 @@ jobs:
       matrix:
         otp: ['28']
     runs-on: ubuntu-24.04
-    services:
-      redis:
-        image: public.ecr.aws/docker/library/redis
-        ports:
-        - 6379:6379
 
     steps:
 
