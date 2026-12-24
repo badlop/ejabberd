@@ -91,7 +91,7 @@ jobs:
 
     - name: Run XMPP Interoperability Tests against CI server.
       continue-on-error: true
-      uses: XMPP-Interop-Testing/xmpp-interop-tests-action@v1.7.2
+      uses: XMPP-Interop-Testing/xmpp-interop-tests-action@v1.8.0
       with:
         domain: 'localhost'
         adminAccountUsername: 'admin'
