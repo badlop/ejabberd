@@ -76,7 +76,7 @@ jobs:
         domain: 'localhost'
         adminAccountUsername: 'admin'
         adminAccountPassword: 's0mePass'
-        enabledSpecifications: XEP-0313,XEP-0347,XEP-0352,XEP-0363,XEP-0374,
+        enabledSpecifications: XEP-0313,XEP-0347
 
     - name: Stop development release
       if: always()
