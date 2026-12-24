@@ -76,7 +76,7 @@ jobs:
         domain: 'localhost'
         adminAccountUsername: 'admin'
         adminAccountPassword: 's0mePass'
-        enabledSpecifications: RFC6120
+        enabledSpecifications: RFC6121
 
     - name: Stop development release
       if: always()
@@ -84,13 +84,6 @@ jobs:
       with:
         for: dev
         do: stop, check
-
-    - name: View production logs
-      if: always()
-      uses: ./.github/actions/manage-ejabberd
-      with:
-        for: prod
-        do: logs
 
     - name: View development logs
       if: always()
