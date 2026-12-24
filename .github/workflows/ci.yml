@@ -168,7 +168,6 @@ jobs:
         domain: 'localhost'
         adminAccountUsername: 'admin'
         adminAccountPassword: 's0mePass'
-        enabledTests: RFC6121Section8_5_1_IntegrationTest
 
     - name: Stop development release
       if: always()
