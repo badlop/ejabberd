@@ -115,12 +115,38 @@ jobs:
         cat $RE/conf/ejabberd.yml
         echo "::endgroup::"
         echo "::group::View ejabberd.log"
-        $SUDO cat $RE/logs/ejabberd.log
+        cat $RE/logs/ejabberd.log
         echo "::endgroup::"
         echo "::group::View error.log"
         $SUDO cat $RE/logs/error.log
         echo "::endgroup::"
         echo "::group::View output/"
-        $SUDO ls -la output/
-        $SUDO cat output/*
+        $SUDO ls -la
+        $SUDO ls -la output
         echo "::endgroup::"
+        echo "::group::View output/completeLog"
+        cat output/completeLog
+        echo "::endgroup::"
+        echo "::group::View output/outsideTestLog"
+        cat output/outsideTestLog
+        echo "::endgroup::"
+        echo "::group::View output/tests-results.xml"
+        cat output/tests-results.xml
+        echo "::endgroup::"
+        echo "::group::View output/tests"
+        cat output/tests
+        echo "::endgroup::"
+
+    - name: Upload packages
+      uses: actions/upload-artifact@v4
+      with:
+        name: output
+          #
+          # Appending the wildcard character ("*") is a trick to make
+          # "ejabberd-packages" the root directory of the uploaded ZIP file:
+          #
+          # https://github.com/actions/upload-artifact#upload-using-multiple-paths-and-exclusions
+          #
+        path: output*
+        retention-days: 14
+
