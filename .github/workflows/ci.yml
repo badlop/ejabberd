@@ -104,7 +104,6 @@ jobs:
         RE=_build/dev/rel/ejabberd
         $RE/bin/ejabberdctl stop
         $RE/bin/ejabberdctl stopped
-        cat $RE/logs/ejabberd.log
         grep -q "is stopped in" $RE/logs/ejabberd.log
 
     - name: View Development Logs
@@ -120,4 +119,8 @@ jobs:
         echo "::endgroup::"
         echo "::group::View error.log"
         $SUDO cat $RE/logs/error.log
+        echo "::endgroup::"
+        echo "::group::View output/"
+        $SUDO ls -la output/
+        $SUDO cat output/*
         echo "::endgroup::"
