@@ -112,6 +112,9 @@ jobs:
       run: |
         SUDO=sudo
         RE=_build/dev/rel/ejabberd
+        echo "::group::View ejabberd.yml"
+        cat $RE/conf/ejabberd.yml
+        echo "::endgroup::"
         echo "::group::View ejabberd.log"
         $SUDO cat $RE/logs/ejabberd.log
         echo "::endgroup::"
