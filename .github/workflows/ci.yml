@@ -118,11 +118,11 @@ jobs:
         cat $RE/logs/ejabberd.log
         echo "::endgroup::"
         echo "::group::View error.log"
-        $SUDO cat $RE/logs/error.log
+        cat $RE/logs/error.log
         echo "::endgroup::"
         echo "::group::View output/"
-        $SUDO ls -la
-        $SUDO ls -la output
+        ls -la
+        ls -la output
         echo "::endgroup::"
         echo "::group::View output/completeLog"
         cat output/completeLog
@@ -130,14 +130,15 @@ jobs:
         echo "::group::View output/outsideTestLog"
         cat output/outsideTestLog
         echo "::endgroup::"
-        echo "::group::View output/tests-results.xml"
-        cat output/tests-results.xml
-        echo "::endgroup::"
         echo "::group::View output/tests"
         cat output/tests
         echo "::endgroup::"
+        echo "::group::View output/test-results.xml"
+        cat output/test-results.xml
+        echo "::endgroup::"
 
     - name: Upload packages
+      if: always()
       uses: actions/upload-artifact@v4
       with:
         name: output
